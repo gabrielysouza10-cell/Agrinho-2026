@@ -1,0 +1,200 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Café Sustentável - Agrinho 2026</title>
+    <style>
+        :root {
+            --primary: #2e7d32; /* Verde Agro */
+            --secondary: #6d4c41; /* Marrom Café */
+            --bg: #f1f8e9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin-top: 20px;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .game-screen {
+            height: 200px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 4rem;
+            border: 2px dashed var(--secondary);
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-bio { background-color: #81c784; color: #1b5e20; }
+        .btn-chem { background-color: #ef9a9a; color: #b71c1c; }
+        .btn-monitor { background-color: #ffb74d; color: #e65100; }
+        .btn-poda { background-color: #a1887f; color: #3e2723; }
+
+        button:hover { opacity: 0.8; transform: scale(1.02); }
+
+        .log {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Simulador Café Sustentável</h1>
+        <p>Agrinho 2026: Agro Forte, Futuro Sustentável</p>
+    </header>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Saúde da Planta</span>
+                <span id="saude" class="stat-value">100%</span>
+            </div>
+            <div class="stat-card">
+                <span>Sustentabilidade</span>
+                <span id="sustentabilidade" class="stat-value">100%</span>
+            </div>
+            <div class="stat-card">
+                <span>Produção</span>
+                <span id="producao" class="stat-value">0 sc</span>
+            </div>
+        </div>
+
+        <div class="game-screen" id="coffee-emoji">
+            ☕
+        </div>
+
+        <div class="actions">
+            <button class="btn-bio" onclick="acao('bio')">🌿 Controle Biológico</button>
+            <button class="btn-chem" onclick="acao('chem')">🧪 Defensivo Químico</button>
+            <button class="btn-monitor" onclick="acao('monitor')">🔍 Monitorar (MIP)</button>
+            <button class="btn-poda" onclick="acao('poda')">✂️ Poda Sanitária</button>
+        </div>
+
+        <p class="log" id="status-text">O cafezal está saudável. Monitore regularmente!</p>
+    </div>
+
+    <script>
+        // Variáveis do Jogo
+        let saude = 100;
+        let sust = 100;
+        let prod = 0;
+
+        function atualizarInterface() {
+            document.getElementById('saude').innerText = saude + "%";
+            document.getElementById('sustentabilidade').innerText = sust + "%";
+            document.getElementById('producao').innerText = prod + " sc";
+            
+            // Mudar emoji baseado na saúde
+            const emoji = document.getElementById('coffee-emoji');
+            if (saude > 70) emoji.innerText = "☕";
+            else if (saude > 30) emoji.innerText = "🍂";
+            else emoji.innerText = "💀";
+        }
+
+        function acao(tipo) {
+            let log = document.getElementById('status-text');
+
+            if (tipo === 'bio') {
+                saude = Math.min(100, saude + 15);
+                sust = Math.min(100, sust + 5);
+                prod += 2;
+                log.innerText = "Você usou inimigos naturais! A praga diminuiu de forma limpa.";
+            } 
+            else if (tipo === 'chem') {
+                saude = Math.min(100, saude + 30);
+                sust = Math.max(0, sust - 20);
+                prod += 5;
+                log.innerText = "Defensivo químico aplicado. Eficaz, mas o solo perdeu biodiversidade.";
+            }
+            else if (tipo === 'monitor') {
+                sust = Math.min(100, sust + 10);
+                log.innerText = "Monitoramento feito! Você economizou recursos e salvou a plantação.";
+            }
+            else if (tipo === 'poda') {
+                saude = Math.min(100, saude + 10);
+                prod += 1;
+                log.innerText = "Poda realizada. O ar circula melhor entre as plantas, evitando fungos.";
+            }
+
+            atualizarInterface();
+        }
+
+        // Simulação de tempo (a planta perde saúde aos poucos por pragas naturais)
+        setInterval(() => {
+            saude = Math.max(0, saude - 2);
+            atualizarInterface();
+        }, 5000);
+
+    </script>
+</body>
+</html>
